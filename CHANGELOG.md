@@ -3,6 +3,18 @@
 All notable changes to the foundry plugin. Versions follow [SemVer](https://semver.org/); the
 version lives only in `plugins/foundry/.claude-plugin/plugin.json`.
 
+## Unreleased
+
+### Added
+- **Framework layer map** (`docs/layer-map.md`, AL-908 / S5T1): classifies every rule as Global
+  (G1–G12, plus enforced H1–H10 with their actual scope), Skill (K1–K14) or Project. Built from
+  read-only discovery of three repos (`docs/discovery/`), in which every fact carries an ID and an
+  upstream `file:line`. An inventory appendix maps each fact once. Includes a draft global file
+  (est. 370–430 tokens).
+- Decisions D-027 to D-033 (proposed, pending tech-lead review).
+
+No plugin behavior changes yet. The template, `commit` skill and Python pack follow-ups are S5T2–S5T4.
+
 ## 0.1.0 (2026-11-10)
 
 First team release.
