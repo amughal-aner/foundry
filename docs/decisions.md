@@ -74,6 +74,9 @@ hooks (`command` + `args`) need one real executable name, so they can't solve th
 ### Plugin default settings (plugins/components → "Default settings")
 - A plugin-root `settings.json` (or manifest `settings`) honors **only `agent` and
   `subagentStatusLine`**. Every other key, `permissions` included, **is dropped**.
+  > **Unverified as of 2026-12-07 (AL-908 review):** the current plugins reference no longer lists
+  > which keys a plugin `settings.json` honors. Re-check the docs before relying on this.
+  > The conclusion below (deny rules go into each project via bootstrap) is unaffected either way.
 - ⇒ Plugin default settings **cannot** carry `permissions.deny`. Deny rules must be written into
   each project's `.claude/settings.json` by bootstrap (as plan.md already intends).
 
@@ -280,6 +283,27 @@ measurement decides which is right.
 | D-025 | No `LICENSE` and no icon. `claude plugin validate` reports README/LICENSE/icon under "plugin directory checks", which don't affect the verdict | Those checks are for submitting to Anthropic's public plugin directory. foundry is a private team marketplace. The root `README.md` now satisfies the README check |
 | D-026 | Release tag is `v0.1.0`, as the plan says, not the `foundry--v0.1.0` that `claude plugin tag` would create | One plugin per marketplace, so a plain repo-level tag is clear. Switch to `claude plugin tag` if a second plugin is added |
 
+## S5 decisions (AL-908, framework layer map)
+
+**Status: accepted.** Confirmed by the tech lead (Arshad Mughal) on 2026-12-07. Full reasoning and
+evidence are in [layer-map.md](layer-map.md) ("Classification decisions"); the review is recorded in
+that file's sign-off table.
+
+| # | Decision | Why |
+|---|---|---|
+| D-027 | Schema migrations (K11) are a **Skill** (`db-migration`, S6T3), not Global | The workflow appears in F, P and M but only matters for schema work. The dangerous part, running migrations without approval, is already Global (G3). Keeps the global file small |
+| D-028 | Stack packs (K13, K14, K16) belong to the **Skill** layer | They are path-scoped and load on demand, like skills. Keeps S5 at three layers |
+| D-029 | Deliver the global layer as **`~/.claude/rules/foundry.md`**, written by a setup command (S5T2/S5T4). Fallback: a SessionStart hook. Rejected: merging into the user's `~/.claude/CLAUDE.md`, and a forced output style | Docs (plugins-reference, "Standard layout"): "A `CLAUDE.md` at the plugin root isn't loaded as context", and no hook event fires on plugin install or update. Docs (memory, "User-level rules"): "Personal rules in `~/.claude/rules/` apply to every project on your machine." A SessionStart hook would have the same scope as the guard hooks (every project with a user-scope install), but it depends on Git Bash on Windows (D-001) and fails silently. `force-for-plugin` "Overrides the user's `outputStyle` setting". Docs (memory): rules without `paths` frontmatter "are loaded at launch", but user and project rules don't override each other ("Claude may follow either one"), so the global file defers to the project's CLAUDE.md where it is more specific and bootstrap must not write contradicting lines. Draft: 16 lines, est. 390–450 tokens, loaded in every session, on top of D-015's 743 |
+| D-030 | Project `CLAUDE.md`: 150 lines is the hard cap, and bootstrap's 80 lines stays the target (S5T3) | Every line loads on every turn |
+| D-031 | A hook that blocks edits to "generated / do not edit" files (G8) is a follow-up, not part of S5T1 | Not needed to define the layers. G8 stays a written rule for now. Logged in the Backlog below |
+| D-032 | **Global test:** stack-independent, and either (a) it appears in every repo examined, or (b) it can come up in any kind of task and breaking it can do hard-to-undo damage | Review found that the first test ("every task **and** hard to undo") excluded G1, G4, G5 and G12. (b) was first worded "applies to every task", which G3, G10 and G11 don't literally meet. (a) is the ticket's own test. (b) admits safety rules such as G10 and G11 that not every repo states |
+| D-033 | G1 (explore first) and G2 (plan and wait) stay **Global**, although neither cleanly passes D-032 | G1: only M states it, F and P are inferred; every other rule depends on having read the repo (alternative: `bootstrap` and `plan-feature`). G2: the ticket itself names "planning before implementing" as a Global example, and it's a working agreement between the user and Claude, not a repo fact. Only F states it (for big changes). The template already ships it to every bootstrapped repo. The alternative is keeping it in `plan-feature` only |
+| D-034 | The enforced rules H1–H10 (guard hooks and deny rules) are **Global**-layer rules; "enforced" is a mechanism, not a fourth layer | They are stack-independent and pass D-032 (b). Their delivery is narrower today (plugin scope for hooks, bootstrapped projects for deny rules); widening it is S5T4. Keeps S5 at three layers so every rule has exactly one |
+
+Correction to the "Verified schemas → Plugin default settings" notes: the current plugins reference
+doesn't list which keys a plugin `settings.json` honors, so that note is now marked unverified in place.
+D-029 doesn't depend on it.
+
 ## Resolved items
 - **uv**: wasn't installed. With the user's approval, it was installed per-user via the official installer
   (uv 0.13.7 in `~/.local/bin`, which isn't yet on the PATH of already-open shells). `uv sync` passes.
@@ -289,3 +313,8 @@ measurement decides which is right.
 
 ## Backlog (log only, don't build)
 - See plan.md §5.
+- **`testing` skill** (AL-908, K9 and K10): bug-fix-first workflow and stack-independent test quality
+  rules. Needs a ticket.
+- **G8 hook** (AL-908, D-031): block edits to files with a "generated / do not edit" header.
+- **`ruff_on_edit.py` scope** (AL-908, K16): run only when the project configures ruff, so it can't
+  reformat a repo that doesn't use it (S5T2).
