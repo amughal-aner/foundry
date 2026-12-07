@@ -7,11 +7,12 @@ version lives only in `plugins/foundry/.claude-plugin/plugin.json`.
 
 ### Added
 - **Framework layer map** (`docs/layer-map.md`, AL-908 / S5T1): classifies every rule as Global
-  (G1–G12, plus enforced H1–H10 with their actual scope), Skill (K1–K14) or Project. Built from
-  read-only discovery of three repos (`docs/discovery/`), in which every fact carries an ID and an
-  upstream `file:line`. An inventory appendix maps each fact once. Includes a draft global file
-  (est. 370–430 tokens).
-- Decisions D-027 to D-033 (proposed, pending tech-lead review).
+  (G1–G12, plus enforced H1–H10 with their current delivery scope), Skill (K1–K16) or Project. Built
+  from read-only discovery of three repos (`docs/discovery/`), in which every fact carries an ID and an
+  upstream `file:line`. An inventory appendix gives each fact and foundry rule exactly one layer.
+  Includes a draft global file (est. 390–450 tokens).
+- Decisions D-027 to D-034, accepted by the tech lead on 2026-12-07.
+- Backlog: `testing` skill, G8 hook, `ruff_on_edit.py` scope.
 
 No plugin behavior changes yet. The template, `commit` skill and Python pack follow-ups are S5T2–S5T4.
 

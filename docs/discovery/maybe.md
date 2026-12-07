@@ -66,7 +66,7 @@ Paths are relative to the repo root.
 
 | ID | Fact | Upstream |
 |---|---|---|
-| M.32 | `CLAUDE.md`: **272 lines** (`wc -l`; 11,234 bytes). S5's project cap is 150. It mixes commands, prohibitions, architecture prose and long code examples | `CLAUDE.md:1-272` |
+| M.32 | `CLAUDE.md`: **272 lines** (`wc -l`; 10,962 bytes upstream, 11,234 in a CRLF checkout). S5's project cap is 150. It mixes commands, prohibitions, architecture prose and long code examples | `CLAUDE.md:1-272` |
 | M.33 | `.cursor/rules/*.mdc`: 9 files, 738 lines. Six are `alwaysApply: true` | line 4 of `cursor_rules`, `general-rules`, `project-conventions`, `project-design`, `self_improve`, `ui-ux-design-guidelines` (`.cursor/rules/*.mdc`); counts from `wc -l` |
 | M.34 | `general-rules.mdc` repeats CLAUDE.md's rules (`Current.user`, prohibitions) word for word | `.cursor/rules/general-rules.mdc:8-21` vs `CLAUDE.md:55-64` |
 | M.35 | `self_improve.mdc` (`globs: **/*`, `alwaysApply: true`) contains a **Prisma/TypeScript example in a Rails repo**, copied from another project | `.cursor/rules/self_improve.mdc:3-4`, `:37`, `:42` |
