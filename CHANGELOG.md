@@ -12,9 +12,10 @@ version lives only in `plugins/foundry/.claude-plugin/plugin.json`.
   upstream `file:line`. An inventory appendix gives each fact and foundry rule exactly one layer.
   Includes a draft global file (est. 390–450 tokens).
 - Decisions D-027 to D-034, accepted by the tech lead on 2026-12-07.
+- **Global rules file** (`plugins/foundry/global/foundry.md`, S5T2): 16 stack-independent lines. Copy it to `~/.claude/rules/foundry.md`; there is no setup command yet (S5T4). Adds 878 tokens per session; test results in `evals/results/2026-12-07-global-rules.md`. Decisions D-035 to D-037.
 - Backlog: `testing` skill, G8 hook, `ruff_on_edit.py` scope.
 
-No plugin behavior changes yet. The template, `commit` skill and Python pack follow-ups are S5T2–S5T4.
+The plugin doesn't load the global file by itself. The template, `commit` skill and Python pack follow-ups are a separate PR (D-036).
 
 ## 0.1.0 (2026-11-10)
 

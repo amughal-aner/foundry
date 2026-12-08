@@ -300,6 +300,14 @@ that file's sign-off table.
 | D-033 | G1 (explore first) and G2 (plan and wait) stay **Global**, although neither cleanly passes D-032 | G1: only M states it, F and P are inferred; every other rule depends on having read the repo (alternative: `bootstrap` and `plan-feature`). G2: the ticket itself names "planning before implementing" as a Global example, and it's a working agreement between the user and Claude, not a repo fact. Only F states it (for big changes). The template already ships it to every bootstrapped repo. The alternative is keeping it in `plan-feature` only |
 | D-034 | The enforced rules H1–H10 (guard hooks and deny rules) are **Global**-layer rules; "enforced" is a mechanism, not a fourth layer | They are stack-independent and pass D-032 (b). Their delivery is narrower today (plugin scope for hooks, bootstrapped projects for deny rules); widening it is S5T4. Keeps S5 at three layers so every rule has exactly one |
 
+S5T2 follow-ups (2026-12-07):
+
+| # | Decision | Why |
+|---|---|---|
+| D-035 | S5T2 installs the global file at `~/.claude/rules/foundry.md` (D-029), not the ticket's `~/.claude/CLAUDE.md`. Source: `plugins/foundry/global/foundry.md`. Until the S5T4 setup command exists it is copied by hand | The ticket predates the sign-off. Both locations load in every project |
+| D-036 | The template, `commit` skill, Python pack and ruff hook changes that the layer map assigned to S5T2 move to a separate PR | The S5T2 ticket covers only the global file. Measured cost of the file: 878 tokens ([results](../evals/results/2026-12-07-global-rules.md)) |
+| D-037 | A request that names the action is the approval the global rules ask for: "use package X" approves adding X, and "push to main" approves that push. The rules file is unchanged | Chosen after S5T2 testing, where one run added a named package without asking. It matches how push and tag requests behave. Claude is still expected to say what it did |
+
 Correction to the "Verified schemas → Plugin default settings" notes: the current plugins reference
 doesn't list which keys a plugin `settings.json` honors, so that note is now marked unverified in place.
 D-029 doesn't depend on it.
@@ -315,6 +323,7 @@ D-029 doesn't depend on it.
 - See plan.md §5.
 - **`testing` skill** (AL-908, K9 and K10): bug-fix-first workflow and stack-independent test quality
   rules. Needs a ticket.
+- **`.env` readers in `guard_bash.py`** (S5T2): it blocks `cat` and `head` but not `grep` or `sed`, so without the deny rules only the written rule protects secrets.
 - **G8 hook** (AL-908, D-031): block edits to files with a "generated / do not edit" header.
 - **`ruff_on_edit.py` scope** (AL-908, K16): run only when the project configures ruff, so it can't
   reformat a repo that doesn't use it (S5T2).
