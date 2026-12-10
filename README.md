@@ -77,6 +77,7 @@ verify-before-commit behavior). In a bootstrapped repo it replaces the bundled `
 | `review-diff` | auto or `/foundry:review-diff` | Review the current diff | nothing (reply only) |
 | `audit` | manual | All four specialists in parallel. **Costly; asks first.** | `docs/audit/<date>.md` |
 | `commit` | manual | verify → message → commit | a git commit |
+| `project-discovery` | auto or `/foundry:project-discovery` | Read-only discovery, then write or merge the project file after two approval stops; runs only read-only checks | `CLAUDE.md` only |
 
 | Agent | Model | Tools | Focus |
 |---|---|---|---|

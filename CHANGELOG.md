@@ -13,8 +13,15 @@ version lives only in `plugins/foundry/.claude-plugin/plugin.json`.
   Includes a draft global file (est. 390–450 tokens).
 - Decisions D-027 to D-034, accepted by the tech lead on 2026-12-07.
 - Backlog: `testing` skill, G8 hook, `ruff_on_edit.py` scope.
+- **`project-discovery` skill** (AL-910 / S5T3): builds a project's `CLAUDE.md` from the repository.
+  Phases: read-only discovery, then a checkpoint summary and outline, then a write that merges into an
+  existing file and shows the diff, then a check of the commands with only read-only runs, then a
+  report. Stops for approval after discovery and before writing, and writes no other file. Loads on
+  its own; pre-approves only reads and four read-only git commands. Results:
+  `evals/results/2026-12-10-project-discovery.md`. Decisions D-038 to D-040.
 
-No plugin behavior changes yet. The template, `commit` skill and Python pack follow-ups are S5T2–S5T4.
+The only plugin behavior change so far is the new `project-discovery` skill (S5T3); existing skills,
+hooks and agents are unchanged. The template, `commit` skill and Python pack follow-ups are S5T2 and S5T4.
 
 ## 0.1.0 (2026-11-10)
 

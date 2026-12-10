@@ -154,8 +154,23 @@ def test_all_planned_skills_exist():
         "review-diff",
         "audit",
         "commit",
+        "project-discovery",
     }
     assert {p.parent.name for p in SKILLS} == expected
+
+
+def test_project_discovery_preapproves_only_read_only_tools():
+    """S5T3 (D-039): it loads on its own, so nothing that writes or runs is pre-approved."""
+    fm = frontmatter(PLUGIN / "skills" / "project-discovery" / "SKILL.md")
+    assert "disable-model-invocation" not in fm
+    read_only_git = {"status", "log", "ls-files", "rev-parse"}
+    for tool in re.findall(r"\w+(?:\([^)]*\))?", fm["allowed-tools"]):
+        name, _, arg = tool.partition("(")
+        if name in {"Read", "Glob", "Grep"} and not arg:
+            continue
+        assert name in {"Bash", "PowerShell"}, tool
+        words = arg.rstrip(")").split()
+        assert words[0] == "git" and words[1] in read_only_git and words[2:] == ["*"], tool
 
 
 def test_shell_scripts_have_lf_line_endings():
