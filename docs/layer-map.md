@@ -98,8 +98,8 @@ Each rule has one destination.
 
 | ID | Rule | Skill | Evidence |
 |---|---|---|---|
-| K1 | Discovery procedure: read-only inventory, approval checkpoints, write or merge a project `CLAUDE.md` (< 150 lines) | `bootstrap` (S5T3 extends it) | F, P, M (this exercise), X.25, X.30 |
-| K2 | Keeping AI instructions healthy: one source of truth (no CLAUDE.md / `.cursor` duplication), stay under budget, no facts copied from other projects | `bootstrap` (update mode, S5T3) | M.32 (272 lines), M.33, M.34 (duplicated rules), M.35 (a Prisma example in a Rails repo) |
+| K1 | Discovery procedure: read-only inventory, approval checkpoints, write or merge a project `CLAUDE.md` (< 150 lines) | `project-discovery` (S5T3, D-038) | F, P, M (this exercise), X.25, X.30 |
+| K2 | Keeping AI instructions healthy: one source of truth (no CLAUDE.md / `.cursor` duplication), stay under budget, no facts copied from other projects | `project-discovery` (merge into an existing file, S5T3, D-038) | M.32 (272 lines), M.33, M.34 (duplicated rules), M.35 (a Prisma example in a Rails repo) |
 | K3 | Plan a feature: interview, read code, ordered steps with a verify step each | `plan-feature` | X.24 |
 | K4 | Code review checklist: correctness, error handling, tests, readability, scope | `review-diff` | X.24; F.15 (PR requirements: tests pass, one change, tests updated); M.22 (scope) |
 | K5 | Security review: OWASP, authn/authz, injection, secrets, dependencies; STRIDE | `threat-model` | X.24; M.07 (brakeman, `importmap audit`); F.20 (zizmor for workflows) |

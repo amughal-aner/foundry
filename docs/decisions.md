@@ -304,6 +304,16 @@ Correction to the "Verified schemas → Plugin default settings" notes: the curr
 doesn't list which keys a plugin `settings.json` honors, so that note is now marked unverified in place.
 D-029 doesn't depend on it.
 
+## S5T3 decisions (AL-910, project discovery skill)
+
+D-035 to D-037 are taken by S5T2 (AL-909), so S5T3 starts at D-038.
+
+| # | Decision | Why |
+|---|---|---|
+| D-038 | Discovery (K1, K2) is a new **`project-discovery`** skill; `bootstrap` is unchanged. This replaces "`bootstrap` (S5T3 extends it)" in the layer map's K1 and K2 rows | The ticket names `skills/project-discovery/SKILL.md` and allows writes to the project `CLAUDE.md` only. `bootstrap` also writes settings, rules, hooks and a verify skill, and renders `CLAUDE.md` from a template, which can't merge into an arbitrary existing file |
+| D-039 | `project-discovery` is **model-invocable**, an exception to "skills with side effects set `disable-model-invocation`" | The ticket asks for it to load when work starts in a new repo or a project file is requested. Safeguards: it stops for approval after discovery and again before writing; `allowed-tools` pre-approves only Read, Glob, Grep and `git status / log / ls-files / rev-parse`, so every write and every other command still needs permission (enforced by `test_project_discovery_preapproves_only_read_only_tools`). Cost: its description adds an estimated ~45 tokens per session (not measured) |
+| D-040 | Phase 3 never installs anything and never touches a configured database. A test suite that needs a non-isolated DB runs only against a disposable local instance (no volume, `127.0.0.1`, removed afterwards) after the developer explicitly agrees | Ticket edge cases. A command that fails because of the environment is recorded `(unverified: <reason>)` instead of being fixed by installing, because installing is a network call and writes files |
+
 ## Resolved items
 - **uv**: wasn't installed. With the user's approval, it was installed per-user via the official installer
   (uv 0.13.7 in `~/.local/bin`, which isn't yet on the PATH of already-open shells). `uv sync` passes.
